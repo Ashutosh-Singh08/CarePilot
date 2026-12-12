@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0-demo",
+  "disclaimer": "Synthetic non-clinical scenarios for Snow Code hackathon demonstration only.",
+  "scenarios": [
+    {
+      "key": "fatigue_dizziness",
+      "title": "Scenario A: Fatigue & Dizziness (3 Weeks)",
+      "language": "en",
+      "initial_prompt": "I have been feeling extremely tired for the last three weeks and occasionally feel dizzy when I stand up.",
+      "hinglish_example": "Mujhe pichle 3 hafte se bahut thakan lag rahi hai aur kabhi kabhi khade hone par chakkar aata hai.",
+      "urgency_tier": "AMBER",
+      "recommended_timeframe": "Within 72 hours",
+      "recommended_specialty": "General Physician",
+      "questions": [
+        {
+          "id": "q_red_flags",
+          "field": "explicit_negatives",
+          "question_en": "Before we continue, are you experiencing any chest pain, shortness of breath, fainting, or black/tarry stools?",
+          "question_hi": "आगे बढ़ने से पहले, क्या आपको सीने में दर्द, सांस लेने में तकलीफ, बेहोशी या काला मल आ रहा है?",
+          "quick_replies": ["No, none of these", "Yes, chest pain or breathing trouble", "Not sure"]
+        },
+        {
+          "id": "q_hydration_meals",
+          "field": "modifiers",
+          "question_en": "Does the dizziness happen mostly when standing up quickly, or after skipping meals or water?",
+          "question_hi": "क्या चक्कर ज्यादातर जल्दी उठने पर आते हैं, या खाना/पानी छूटने के बाद?",
+          "quick_replies": ["When standing up quickly", "After skipping meals/water", "Happens randomly", "Not sure"]
+        },
+        {
+          "id": "q_sleep_stress",
+          "field": "associated_symptoms",
+          "question_en": "Have you noticed unusually heavy periods, pale skin, poor sleep, or recent weight changes?",
+          "question_hi": "क्या आपने हाल ही में नींद की कमी, त्वचा का पीला पड़ना या वजन में बदलाव देखा है?",
+          "quick_replies": ["Poor sleep / high workload", "Pale skin or weakness", "None of these", "Not sure"]
+        },
+        {
+          "id": "q_meds",
+          "field": "medications",
+          "question_en": "Are you currently taking any regular medicines, iron/vitamin supplements, or herbal remedies?",
+          "question_hi": "क्या आप अभी कोई नियमित दवा, आयरन/विटामिन या घरेलू उपचार ले रहे हैं?",
+          "quick_replies": ["No regular medicines", "Taking multivitamins", "Blood pressure / other meds", "Not sure"]
+        }
+      ]
+    },
+    {
+      "key": "chest_pain_emergency",
+      "title": "Scenario B: Chest Pain + Sweating (Emergency)",
+      "language": "en",
+      "initial_prompt": "I have sudden tightness and pain in my chest with sweating for the last 20 minutes.",
+      "urgency_tier": "RED",
+      "recommended_timeframe": "Immediate Emergency Care",
+      "recommended_specialty": "Emergency Department"
+    },
+    {
+      "key": "abdominal_discomfort",
+      "title": "Abdominal Discomfort (Mild Acidity / Bloating)",
+      "language": "en",
+      "initial_prompt": "I have mild upper stomach burning and bloating after spicy meals since yesterday.",
+      "urgency_tier": "GREEN",
+      "recommended_timeframe": "Self-care & reassess in 72 hours",
+      "recommended_specialty": "General Physician (if persistent)",
+      "questions": [
+        {
+          "id": "q_abdo_red",
+          "field": "explicit_negatives",
+          "question_en": "Do you have severe sharp pain, high fever, persistent vomiting, or blood in vomit/stool?",
+          "question_hi": "क्या आपको तेज दर्द, तेज बुखार, लगातार उल्टी या खून आने की समस्या है?",
+          "quick_replies": ["No, none of these", "Yes, severe pain or fever", "Not sure"]
+        },
+        {
+          "id": "q_abdo_trigger",
+          "field": "modifiers",
+          "question_en": "Does the discomfort improve after antacids, water, or sitting upright?",
+          "question_hi": "क्या पानी पीने या सीधे बैठने से आराम मिलता है?",
+          "quick_replies": ["Yes, improves slightly", "No change", "Not sure"]
+        }
+      ]
+    },
+    {
+      "key": "unsupported_ambiguous",
+      "title": "Scenario D: Unsupported / Ambiguous Input",
+      "language": "en",
+      "initial_prompt": "I feel weird in my body sometimes and want a complete diagnosis.",
+      "urgency_tier": "UNCERTAIN",
+      "recommended_timeframe": "Speak with a human healthcare professional",
+      "recommended_specialty": "General Physician / Nurse Helpline"
+    }
+  ]
+}
