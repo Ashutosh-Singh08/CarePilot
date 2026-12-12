@@ -1,0 +1,230 @@
+{
+  "brand": {
+    "name": "CarePilot",
+    "tagline": "From 'I feel something' to care I can afford.",
+    "demoBadge": "Demo / Sample data",
+    "nonClinicalNotice": "Not an AI doctor. No diagnosis, prescriptions, or medication dosing. All clinics, slots, and fees are synthetic sample data."
+  },
+  "common": {
+    "urgentHelp": "Urgent help · 112",
+    "call112": "Call 112 Now",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "loading": "Loading...",
+    "resetDemo": "Reset Demo",
+    "advanceDemoTime": "Advance Demo Time (+24h)",
+    "sampleData": "Sample data",
+    "simulatedStatus": "Simulated (Demo Mode)",
+    "notSure": "Not sure",
+    "viewAll": "View all",
+    "download": "Download",
+    "print": "Print",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "assess": "Symptom Intake",
+    "preferences": "Preferences",
+    "clinics": "Find Care",
+    "appointments": "Visit Plans",
+    "handoff": "Doctor Handoff",
+    "followUp": "Follow-Up",
+    "timeline": "Timeline",
+    "settings": "Settings",
+    "emergency": "Emergency 112"
+  },
+  "landing": {
+    "heroEyebrow": "India Healthcare Navigation Prototype",
+    "heroTitle": "From \"I feel something\" to care I can afford.",
+    "heroSubtitle": "CarePilot helps you organize symptoms safely, screen for emergencies first, understand reviewed guidance, and find clinics that match your budget, hours, and distance.",
+    "startAssessment": "Start symptom check",
+    "tryDemo": "Launch onboarding & demos",
+    "howItWorksTitle": "How CarePilot closes the loop",
+    "step1Title": "1. Safe intake, one question at a time",
+    "step1Desc": "Speak or type in English, Hindi, or Hinglish. Instant red-flag screening runs locally before anything else.",
+    "step2Title": "2. Evidence-backed urgency & plan",
+    "step2Desc": "Get RED / AMBER / GREEN / UNCERTAIN guidance grounded in reviewed NHS, ICMR, WHO, MedlinePlus, and MoHFW passages.",
+    "step3Title": "3. Transparent cost & schedule fit",
+    "step3Desc": "Compare clinics by total known ₹ cost, evening availability, and distance—with unknown expenses clearly labelled.",
+    "step4Title": "4. Doctor handoff & follow-up",
+    "step4Desc": "Export a 1-page Doctor Handoff PDF, download a calendar reminder, and replan if cost, time, or transport got in the way.",
+    "diffTitle": "Built around safety and transparency",
+    "diff1Title": "Deterministic 112 emergency gate",
+    "diff1Desc": "Red-flag phrases trigger immediate 112 escalation and block commercial or clinic recommendations.",
+    "diff2Title": "No fabricated prices or diagnoses",
+    "diff2Desc": "Unknown lab or pharmacy fees are marked \"Unknown / call to confirm\". Missing answers are never assumed negative.",
+    "diff3Title": "Uncertain means human help",
+    "diff3Desc": "Ambiguous symptoms route to UNCERTAIN with a human helpline prompt instead of confident guessing.",
+    "privacyTitle": "Privacy & DPDP-ready controls",
+    "privacyDesc": "In demo mode your session stays in your browser's local storage. You can export your JSON data or delete everything anytime in Settings."
+  },
+  "onboarding": {
+    "title": "Welcome to CarePilot",
+    "subtitle": "Choose your language, review our non-clinical privacy notice, and optionally pick a guided hackathon scenario.",
+    "languageLabel": "Preferred language",
+    "privacyHeading": "Privacy & Non-Clinical Disclosure",
+    "privacyPoints": [
+      "CarePilot is a navigation tool, NOT an AI doctor. It does not diagnose conditions or prescribe medicines.",
+      "Red-flag symptoms immediately route to emergency helpline 112.",
+      "All clinics, fees, slots, and patient scenarios shown here are synthetic sample data.",
+      "You can export or permanently delete your session data at any time."
+    ],
+    "consentLabel": "I understand CarePilot is not a medical diagnosis tool and consent to storing this demo session locally on my device.",
+    "scenarioHeading": "Choose how to start",
+    "customStart": "Start fresh symptom intake",
+    "scenarios": {
+      "fatigue_dizziness": {
+        "title": "Scenario A: Fatigue & Dizziness (3 Weeks)",
+        "desc": "24-year-old with 3 weeks tiredness + dizziness on standing → AMBER (72h) → Evening clinic ₹300 fit."
+      },
+      "chest_pain_emergency": {
+        "title": "Scenario B: Chest Pain + Sweating",
+        "desc": "Triggers deterministic RED emergency screen (India 112) and blocks clinic search."
+      },
+      "missed_replan": {
+        "title": "Scenario C: Missed Appointment + Replan",
+        "desc": "Pre-loads a past visit plan with pending follow-up to test barrier diagnosis & replanning."
+      },
+      "unsupported_ambiguous": {
+        "title": "Scenario D: Unsupported / Ambiguous Input",
+        "desc": "Tests honest UNCERTAIN fallback and referral to a human clinician without guessing."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Care Navigation Dashboard",
+    "subtitle": "Your current health navigation status, tasks, and next steps.",
+    "demoBarLabel": "Demo Mode Controls",
+    "demoClock": "Demo Clock (IST)",
+    "newSession": "New Symptom Check",
+    "continueSession": "Continue Intake",
+    "viewAssessment": "View Assessment Result",
+    "activePlan": "Current Action Plan",
+    "upcomingVisit": "Planned Visit",
+    "pendingFollowUp": "Pending Follow-Up Check-In",
+    "recentActivity": "Recent Activity",
+    "noSession": "No active symptom intake yet. Start a check or launch a demo scenario from Onboarding.",
+    "noVisit": "No clinic visit planned yet.",
+    "noFollowUp": "No pending follow-up check-ins."
+  },
+  "assess": {
+    "title": "Symptom Intake & Guidance",
+    "subtitle": "Answer one question at a time. You can edit extracted facts or choose \"Not sure\" anytime.",
+    "inputPlaceholder": "Describe how you feel in English, Hindi, or Hinglish...",
+    "send": "Send",
+    "micStart": "Voice input",
+    "micStop": "Stop listening",
+    "micUnsupported": "Voice input is not supported in this browser. Please type your message below.",
+    "transcriptConfirm": "Voice transcript captured — review and press Send:",
+    "factsDrawerTitle": "Extracted Facts (Editable)",
+    "factsDisclaimer": "Missing details stay blank or under Unknowns — never treated as negative.",
+    "progressLabel": "Intake progress",
+    "questionCount": "Question {current} of max {max}",
+    "assessmentReadyTitle": "Navigation Assessment Complete",
+    "findCareBtn": "Find care within my budget",
+    "downloadHandoffBtn": "Prepare Doctor Handoff PDF",
+    "citationsTitle": "Reviewed Medical References",
+    "checklistTitle": "Interactive Action Checklist",
+    "uncertainHumanTitle": "Speak with a human healthcare professional",
+    "uncertainHumanDesc": "CarePilot did not guess an urgency tier because your description is outside reviewed scenarios."
+  },
+  "emergency": {
+    "badge": "IMMEDIATE EMERGENCY · RED",
+    "title": "Potential Emergency Symptoms Detected",
+    "subtitle": "Stop outpatient clinic search and seek immediate emergency medical attention.",
+    "call112": "Call 112 (India National Emergency Helpline)",
+    "stepsTitle": "What to do right now",
+    "steps": [
+      "Dial 112 immediately or ask someone nearby to call for an ambulance.",
+      "Go directly to the nearest hospital Emergency Department — do not wait for an evening clinic or online slot.",
+      "Do not drive yourself if you feel dizzy, breathless, or have chest discomfort.",
+      "Keep your phone line free and unlock your door if you are alone."
+    ],
+    "blockedNotice": "Clinic recommendations, pricing comparisons, and routine appointment booking are disabled while an active emergency alert is present.",
+    "clearEmergency": "False alarm / Start a new non-emergency check"
+  },
+  "preferences": {
+    "title": "Care Preferences & Budget",
+    "subtitle": "Set your real-world constraints. CarePilot never silently changes your filters.",
+    "budgetLabel": "Maximum consultation budget (₹)",
+    "afterHourLabel": "Preferred time (slots at or after)",
+    "dateLabel": "Preferred date",
+    "distanceLabel": "Maximum travel distance (km)",
+    "languageLabel": "Clinic language",
+    "modeLabel": "Consultation mode",
+    "locationLabel": "Your locality / area",
+    "saveAndFind": "Save & find matching clinics"
+  },
+  "clinics": {
+    "title": "Care Options Matched to You",
+    "subtitle": "Ranked deterministically by cost (30%), availability (25%), proximity (20%), Bayesian quality (15%), and fit (10%).",
+    "sortLabel": "Sort by",
+    "sortBest": "Best match",
+    "sortLowestCost": "Lowest cost",
+    "sortNearest": "Nearest",
+    "sortEarliest": "Earliest slot",
+    "alternativesTitle": "Alternative mode options",
+    "filteredOutTitle": "Filtered out by your current preferences",
+    "planVisit": "Plan visit / View details",
+    "unknownExpenses": "Excluded / Unknown expenses (call to confirm)"
+  },
+  "appointments": {
+    "title": "Visit Plans & Reminders",
+    "subtitle": "Demo mode simulates visit requests — bookings are never falsely marked Confirmed.",
+    "chooseSlot": "Choose a time slot",
+    "createPlan": "Save visit plan (Simulated)",
+    "downloadIcs": "Add to Calendar (.ics)",
+    "reminderChannel": "Reminder channel",
+    "addReminder": "Schedule reminder (Demo)",
+    "statusFlow": "Status progression",
+    "goToFollowUp": "Record post-visit follow-up"
+  },
+  "handoff": {
+    "title": "Doctor Handoff Summary",
+    "subtitle": "Patient-reported facts formatted for a 60-second clinical review. Contains zero AI diagnoses.",
+    "downloadPdf": "Download 1-Page PDF",
+    "printSummary": "Print summary"
+  },
+  "followUp": {
+    "title": "Post-Visit Follow-Up Check-In",
+    "question": "Did you manage to visit the doctor?",
+    "options": {
+      "attended": "Yes, I attended the visit",
+      "missed": "No, I missed / couldn't go",
+      "reschedule": "I need to reschedule",
+      "symptoms_changed": "My symptoms changed or worsened"
+    },
+    "barrierLabel": "What got in the way?",
+    "barriers": {
+      "too_expensive": "Too expensive",
+      "no_time": "No time / work conflict",
+      "clinic_unavailable": "Clinic unavailable / closed",
+      "transportation": "Transportation issue",
+      "fear_anxiety": "Fear or anxiety",
+      "forgot": "Forgot",
+      "other": "Other reason"
+    },
+    "applyReplan": "Apply recommendation & replan"
+  },
+  "timeline": {
+    "title": "Health Navigation Timeline",
+    "subtitle": "Chronological log of symptom intake, assessments, action plans, visits, and follow-ups.",
+    "empty": "No timeline events recorded yet."
+  },
+  "settings": {
+    "title": "Settings & DPDP Privacy Controls",
+    "subtitle": "Manage language, reminders, accessibility, data export, and complete local deletion.",
+    "accessibilityHeading": "Accessibility",
+    "largeText": "Large readable text",
+    "highContrast": "High-contrast colors",
+    "notificationsHeading": "Reminders & Notifications (Demo)",
+    "notificationsToggle": "Enable simulated reminder alerts",
+    "dpdpHeading": "Your Data Rights (DPDP Act)",
+    "exportJson": "Export all my data (JSON)",
+    "deleteAll": "Delete all my local data",
+    "deleteConfirm": "All CarePilot session, preference, visit, and timeline data on this browser will be permanently erased. Continue?"
+  }
+}

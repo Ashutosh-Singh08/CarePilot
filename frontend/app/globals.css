@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cp-bg: #fafbfa;
+  --cp-surface: #ffffff;
+  --cp-primary: #087f73;
+  --cp-primary-dark: #065f56;
+  --cp-text: #142126;
+  --cp-text-secondary: #53636a;
+  --cp-teal-light: #e8f5f1;
+  --cp-border: #dde6e3;
+}
+
+/* High-contrast accessibility mode */
+html[data-contrast="high"] {
+  --cp-bg: #ffffff;
+  --cp-surface: #ffffff;
+  --cp-primary: #045950;
+  --cp-primary-dark: #033d37;
+  --cp-text: #000000;
+  --cp-text-secondary: #222e33;
+  --cp-teal-light: #d7f0e8;
+  --cp-border: #6f827c;
+}
+
+/* Large text accessibility mode */
+html[data-text-size="large"] {
+  font-size: 18px;
+}
+
+html,
+body {
+  background-color: var(--cp-bg);
+  color: var(--cp-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible focus rings */
+*:focus-visible {
+  outline: 2px solid var(--cp-primary);
+  outline-offset: 2px;
+}
+
+/* Print styling for Doctor Handoff */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

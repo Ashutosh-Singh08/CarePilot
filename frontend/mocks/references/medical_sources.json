@@ -1,0 +1,62 @@
+[
+  {
+    "document_id": "NHS-TIRED-2025",
+    "title": "Tiredness and fatigue",
+    "publisher": "NHS (National Health Service)",
+    "section": "When to see a GP",
+    "source_url": "https://www.nhs.uk/conditions/tiredness-and-fatigue/",
+    "last_reviewed_date": "2025-09-14",
+    "topic_tags": ["fatigue", "tiredness", "weakness", "dizziness", "gp", "72h"],
+    "passage_text": "If you have been feeling constantly tired for more than 2 to 4 weeks without an obvious lifestyle explanation, a general practitioner should evaluate common reversible causes such as iron-deficiency anaemia, thyroid imbalance, vitamin deficiencies, or sleep disorders."
+  },
+  {
+    "document_id": "MEDLINE-ORTHO-2025",
+    "title": "Dizziness and Orthostatic Lightheadedness",
+    "publisher": "MedlinePlus (U.S. National Library of Medicine)",
+    "section": "Standing up dizziness & hydration",
+    "source_url": "https://medlineplus.gov/dizzinessandvertigo.html",
+    "last_reviewed_date": "2025-11-02",
+    "topic_tags": ["dizziness", "chakkar", "standing", "lightheaded", "hydration", "fatigue"],
+    "passage_text": "Feeling lightheaded or dizzy when standing up quickly can occur due to temporary drops in blood pressure (orthostatic hypotension), mild dehydration, low haemoglobin, or medication effects. Rising slowly and staying hydrated helps, while persistent episodes warrant clinical review."
+  },
+  {
+    "document_id": "ICMR-ANAEMIA-2024",
+    "title": "Standard Treatment Guidelines: Nutritional Anaemia in Adults",
+    "publisher": "Indian Council of Medical Research (ICMR)",
+    "section": "Primary Care Screening",
+    "source_url": "https://www.icmr.gov.in/",
+    "last_reviewed_date": "2024-12-10",
+    "topic_tags": ["fatigue", "thakan", "dizziness", "anaemia", "india", "general_physician"],
+    "passage_text": "In Indian primary care settings, persistent fatigue lasting several weeks accompanied by exertional weakness or postural dizziness should be assessed by a General Physician with basic screening such as a complete blood count (CBC) rather than self-medicating."
+  },
+  {
+    "document_id": "WHO-CHEST-EMERG-2025",
+    "title": "Emergency Care: Acute Chest Pain Recognition",
+    "publisher": "World Health Organization (WHO)",
+    "section": "Red Flag Symptoms Requiring Immediate Emergency Care",
+    "source_url": "https://www.who.int/health-topics/cardiovascular-diseases",
+    "last_reviewed_date": "2025-08-20",
+    "topic_tags": ["chest_pain", "sweating", "shortness_of_breath", "emergency", "red_flag"],
+    "passage_text": "Sudden or crushing chest pain, pressure, or tightness—especially when accompanied by cold sweats, shortness of breath, nausea, or pain radiating to the arm, jaw, or back—is a medical emergency requiring immediate emergency transport and urgent hospital evaluation."
+  },
+  {
+    "document_id": "MOHFW-112-2025",
+    "title": "National Emergency Response System (112) & Urgent Triage",
+    "publisher": "Ministry of Health and Family Welfare, India (MoHFW)",
+    "section": "Emergency Helpline 112",
+    "source_url": "https://www.mohfw.gov.in/",
+    "last_reviewed_date": "2025-10-05",
+    "topic_tags": ["emergency", "112", "chest_pain", "breathing", "unconscious", "india"],
+    "passage_text": "For life-threatening symptoms in India including severe chest pain, acute breathing difficulty, fainting, or sudden neurological deficit, dial 112 immediately for emergency medical services rather than waiting for an outpatient clinic slot."
+  },
+  {
+    "document_id": "NHS-ABDO-2025",
+    "title": "Stomach ache and abdominal pain",
+    "publisher": "NHS (National Health Service)",
+    "section": "Self-care vs Medical Review",
+    "source_url": "https://www.nhs.uk/conditions/stomach-ache/",
+    "last_reviewed_date": "2025-07-18",
+    "topic_tags": ["abdominal", "stomach", "acidity", "pet", "indigestion", "self_care"],
+    "passage_text": "Mild upper abdominal discomfort or bloating without fever, persistent vomiting, blood in stool, or severe localized pain often settles with light meals, oral hydration, and avoiding irritating foods; seek medical review if symptoms persist beyond a few days or worsen."
+  }
+]
