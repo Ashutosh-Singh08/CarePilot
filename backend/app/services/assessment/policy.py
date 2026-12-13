@@ -1,3 +1,4 @@
+from app.services.retrieval.citation_validator import validate_citations_for_claims
 from app.services.retrieval.evidence import retrieve_citations
 
 
@@ -20,11 +21,14 @@ def build_assessment_and_plan(scenario_key: str, facts: dict, language: str = "e
                 "symptoms (chest pain, fainting, breathlessness) were denied. A doctor can check basic vitals "
                 "and decide if simple blood tests (such as haemoglobin/CBC or thyroid screening) are needed."
             ),
-            "possible_explanations": [
-                "Nutritional or iron-deficiency anaemia (requires lab confirmation)",
-                "Mild dehydration or postural blood pressure dip (orthostatic lightheadedness)",
-                "Sleep disruption, nutritional gaps, or thyroid imbalance",
-            ],
+            "possible_explanations": validate_citations_for_claims(
+                [
+                    "Nutritional or iron-deficiency anaemia (requires lab confirmation)",
+                    "Mild dehydration or postural blood pressure dip (orthostatic lightheadedness)",
+                    "Sleep disruption, nutritional gaps, or thyroid imbalance",
+                ],
+                citations,
+            )["verified_claims"],
             "escalation_guidance": (
                 "Seek immediate emergency care (call 112) if you develop chest pain, fainting, severe breathlessness, "
                 "or sudden weakness."

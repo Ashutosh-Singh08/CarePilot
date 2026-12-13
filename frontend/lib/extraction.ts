@@ -52,7 +52,7 @@ export function extractFactsFromText(
     ],
     [
       "Chest pain / tightness",
-      ["chest pain", "chest tightness", "seene mein dard", "seene me dard", "सीने में दर्द"],
+      ["chest pain", "pain in my chest", "chest tightness", "seene mein dard", "seene me dard", "सीने में दर्द"],
     ],
     ["Sweating", ["sweating", "cold sweat", "pasina", "पसीना"]],
     [
@@ -167,16 +167,97 @@ export function extractFactsFromText(
     } else if (!facts.modifiers.includes(text)) {
       facts.modifiers.push(text);
     }
+  } else if (questionId === "q_chest_associated") {
+    if (lower.includes("no") || lower.includes("none") || lower.includes("nahi")) {
+      for (const neg of ["Cold sweat", "Shortness of breath", "Dizziness", "Radiating arm/jaw pain"]) {
+        if (!facts.explicit_negatives.includes(neg)) {
+          facts.explicit_negatives.push(neg);
+        }
+      }
+    } else if (lower.includes("not sure")) {
+      if (!facts.unknowns.includes("Associated chest red flags (patient unsure)")) {
+        facts.unknowns.push("Associated chest red flags (patient unsure)");
+      }
+    } else if (!facts.associated_symptoms.includes(text)) {
+      facts.associated_symptoms.push(text);
+    }
+  } else if (questionId === "q_chest_character") {
+    if (lower.includes("not sure")) {
+      if (!facts.unknowns.includes("Chest pain character")) {
+        facts.unknowns.push("Chest pain character");
+      }
+    } else if (!facts.modifiers.includes(text)) {
+      facts.modifiers.push(text);
+    }
+  } else if (questionId === "q_chest_duration") {
+    if (lower.includes("not sure")) {
+      if (!facts.unknowns.includes("Duration & rest pattern")) {
+        facts.unknowns.push("Duration & rest pattern");
+      }
+    } else if (!facts.duration) {
+      facts.duration = text;
+    }
   }
 
   return facts;
 }
 
+const CHEST_CLARIFICATION_QUESTIONS: Array<{
+  id: string;
+  field: string;
+  question_en: string;
+  question_hi: string;
+  quick_replies: string[];
+}> = [
+  {
+    id: "q_chest_associated",
+    field: "associated_symptoms",
+    question_en:
+      "To check if this needs urgent care: are you also having cold sweat, shortness of breath, dizziness, or pain spreading to your arm, jaw, or back?",
+    question_hi:
+      "यह जांचने के लिए कि क्या तुरंत इमरजेंसी की जरूरत है: क्या आपको ठंडा पसीना, सांस लेने में तकलीफ, चक्कर, या बांह/जबड़े/पीठ में दर्द भी हो रहा है?",
+    quick_replies: [
+      "No, none of these",
+      "Yes, sweating or breathlessness",
+      "Yes, spreading to arm/jaw",
+      "Not sure",
+    ],
+  },
+  {
+    id: "q_chest_character",
+    field: "modifiers",
+    question_en:
+      "What does the chest discomfort feel like, and does pressing on the area or moving your arms change it?",
+    question_hi:
+      "सीने में दर्द कैसा महसूस हो रहा है, और क्या उस जगह को दबाने या हाथ हिलाने से दर्द बदलता है?",
+    quick_replies: [
+      "Sore or tender after exercise / movement",
+      "Burning feeling after meals / acidity",
+      "Tight, heavy, or squeezing pressure",
+      "Not sure",
+    ],
+  },
+  {
+    id: "q_chest_duration",
+    field: "duration",
+    question_en:
+      "When did it start, and does resting make the discomfort feel better?",
+    question_hi:
+      "यह कब शुरू हुआ, और क्या आराम करने से दर्द में राहत मिलती है?",
+    quick_replies: [
+      "Started after workout, better with rest",
+      "Comes and goes for a few days",
+      "Getting worse even at rest",
+      "Not sure",
+    ],
+  },
+];
+
 export function detectScenarioKey(text: string, currentKey?: string | null): string {
   if (currentKey) return currentKey;
   const lower = (text || "").toLowerCase();
-  if (["chest", "sweat", "seene", "सीने"].some((k) => lower.includes(k))) {
-    return "chest_pain_emergency";
+  if (["chest", "sweat", "seene", "sine", "chhati", "सीने", "छाती"].some((k) => lower.includes(k))) {
+    return "chest_pain_clarification";
   }
   if (
     ["tired", "fatigue", "dizzy", "thakan", "thakaan", "chakkar", "थकान", "चक्कर"].some((k) =>
@@ -196,6 +277,19 @@ export function getNextAdaptiveQuestion(
   askedCount: number,
   language: LanguageCode = "en"
 ): AdaptiveQuestion | null {
+  if (scenarioKey === "chest_pain_clarification") {
+    if (askedCount < CHEST_CLARIFICATION_QUESTIONS.length) {
+      const q = CHEST_CLARIFICATION_QUESTIONS[askedCount];
+      return {
+        id: q.id,
+        field: q.field,
+        text: language === "hi" ? q.question_hi : q.question_en,
+        quick_replies: q.quick_replies,
+      };
+    }
+    return null;
+  }
+
   if (scenarioKey === "chest_pain_emergency" || scenarioKey === "unsupported_ambiguous") {
     return null;
   }

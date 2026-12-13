@@ -162,6 +162,62 @@ export function buildAssessmentAndPlan(
     return { assessment, actionPlan };
   }
 
+  if (scenarioKey === "chest_pain_clarification") {
+    const citations = retrieveCitations(["chest", "gp", "red_flags"], 3);
+    const isHi = language === "hi";
+    const assessment: AssessmentResult = {
+      urgency_tier: "AMBER",
+      recommended_timeframe: isHi ? "24–48 घंटे के भीतर" : "Within 24–48 hours",
+      recommended_specialty: isHi ? "जनरल फिजिशियन (General Physician)" : "General Physician",
+      summary: isHi
+        ? "आपके जवाबों के आधार पर (ठंडा पसीना, सांस की तकलीफ या फैलता हुआ दर्द नहीं है), यह व्यायाम से मांसपेशियों में खिंचाव या एसिडिटी जैसा कारण हो सकता है। फिर भी, 24–48 घंटे में जनरल फिजिशियन से जांच कराना सुरक्षित रहेगा।"
+        : "Based on your answers (no cold sweat, breathlessness, or radiating pain), this may be musculoskeletal soreness after exercise or mild acidity. A General Physician review within 24–48 hours is still recommended to confirm safely.",
+      reasoning: isHi
+        ? "आपातकालीन लक्षण (पसीना, सांस फूलना, बेहोशी, बांह/जबड़े में दर्द) नहीं बताए गए हैं। हालांकि सीने से जुड़े किसी भी लक्षण की जांच डॉक्टर द्वारा करना उचित होता है।"
+        : "No immediate cardiac red flags (cold sweat, shortness of breath, radiating pain, or fainting) were reported during clarification. A doctor can examine the chest wall and rule out non-muscular causes.",
+      possible_explanations: isHi
+        ? [
+            "व्यायाम या भारी काम के बाद मांसपेशियों में खिंचाव (Musculoskeletal strain)",
+            "हल्की एसिडिटी या गैस्ट्रोइसोफेगल रिफ्लक्स",
+            "अन्य कारण जिन्हें डॉक्टर की शारीरिक जांच से स्पष्ट किया जा सकता है",
+          ]
+        : [
+            "Exercise-related chest wall / pectoral muscle strain",
+            "Mild acid reflux or upper GI irritation",
+            "Other non-emergent causes best confirmed by a brief clinical exam",
+          ],
+      escalation_guidance: isHi
+        ? "यदि आराम करने पर भी दर्द बढ़े, ठंडा पसीना आए, सांस फूले, या दर्द बांह/जबड़े में फैले, तो तुरंत 112 पर कॉल करें।"
+        : "Call 112 immediately if the pain worsens at rest, becomes tight/crushing, or if you develop sweating, shortness of breath, dizziness, or arm/jaw pain.",
+      citations,
+    };
+
+    const actionPlan: ActionPlan = {
+      id: "plan-chest-clarified-1",
+      reassess_date: "2026-12-15",
+      tasks: [
+        {
+          id: "t-cc-1",
+          category: isHi ? "आगे क्या करें" : "What to do next",
+          title: isHi
+            ? "भारी व्यायाम रोकें और 24–48 घंटे में जनरल फिजिशियन से मिलें"
+            : "Pause heavy exercise and consult a General Physician within 24–48 hours",
+          completed: false,
+        },
+        {
+          id: "t-cc-2",
+          category: isHi ? "लक्षण निगरानी" : "Symptom monitoring",
+          title: isHi
+            ? "आराम के बाद दर्द में बदलाव नोट करें; बढ़ने पर तुरंत 112 पर कॉल करें"
+            : "Monitor if rest eases soreness; seek urgent 112 care if any red flags appear",
+          completed: false,
+        },
+      ],
+    };
+
+    return { assessment, actionPlan };
+  }
+
   // Scenario D: UNCERTAIN fallback
   const isHi = language === "hi";
   const assessment: AssessmentResult = {

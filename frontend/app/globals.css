@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --cp-bg: #fafbfa;
+  --cp-bg: #f7f5f0;
   --cp-surface: #ffffff;
   --cp-primary: #087f73;
   --cp-primary-dark: #065f56;
-  --cp-text: #142126;
-  --cp-text-secondary: #53636a;
-  --cp-teal-light: #e8f5f1;
-  --cp-border: #dde6e3;
+  --cp-text: #182022;
+  --cp-text-secondary: #566164;
+  --cp-teal-light: #e7f3f0;
+  --cp-border: #e4e0d8;
 }
 
 /* High-contrast accessibility mode */
@@ -53,4 +53,43 @@ body {
     background: #ffffff !important;
     color: #000000 !important;
   }
+}
+
+/* CarePilot Loading Screen Animations */
+@keyframes carepilot-fly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes carepilot-trail {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  88% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.carepilot-plane {
+  animation: carepilot-fly 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.carepilot-trail-reveal {
+  animation: carepilot-trail 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
