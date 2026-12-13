@@ -101,26 +101,44 @@ def filter_and_rank_clinics(
             )
             continue
 
-        # Compute normalized component scores [0, 1]
+        # Compute normalized component scores [0, 1] with proportional weight redistribution
         cost_score = max(0.0, 1.0 - (clinic_direct_fee / max(max_budget_paise, 1)))
         earliest_slot = min(matching_slots, key=lambda s: int(s["hour"]))
         avail_score = max(0.0, 1.0 - ((int(earliest_slot["hour"]) - preferred_after_hour) / 6.0))
         avail_score = min(1.0, avail_score)
         prox_score = 1.0 if mode == "online" else max(0.0, 1.0 - (dist / max(max_distance_km, 0.1)))
-
-        adj_rating = bayesian_adjusted_rating(
-            float(clinic.get("average_rating", 4.0)),
-            int(clinic.get("review_count", 0)),
-        )
-        quality_score = min(1.0, max(0.0, (adj_rating - 1.0) / 4.0))
         fit_score = 1.0 if preferred_lang in clinic.get("languages", []) else 0.5
 
+        base_weights = {
+            "cost": 0.30,
+            "availability": 0.25,
+            "proximity": 0.20,
+            "quality": 0.15,
+            "personal_fit": 0.10,
+        }
+        review_count = int(clinic.get("review_count", 0))
+        avg_rating = clinic.get("average_rating")
+        has_quality = review_count > 0 and avg_rating is not None
+
+        if has_quality:
+            adj_rating = bayesian_adjusted_rating(float(avg_rating), review_count)
+            quality_score: float | None = min(1.0, max(0.0, (adj_rating - 1.0) / 4.0))
+            active_weights = base_weights
+        else:
+            adj_rating = None
+            quality_score = None
+            remaining_sum = sum(v for k, v in base_weights.items() if k != "quality")
+            active_weights = {
+                k: (v / remaining_sum if k != "quality" else 0.0)
+                for k, v in base_weights.items()
+            }
+
         total_score = (
-            0.30 * cost_score
-            + 0.25 * avail_score
-            + 0.20 * prox_score
-            + 0.15 * quality_score
-            + 0.10 * fit_score
+            active_weights["cost"] * cost_score
+            + active_weights["availability"] * avail_score
+            + active_weights["proximity"] * prox_score
+            + (active_weights["quality"] * quality_score if quality_score is not None else 0.0)
+            + active_weights["personal_fit"] * fit_score
         )
 
         # Human-readable recommendation reason
@@ -143,14 +161,15 @@ def filter_and_rank_clinics(
                 "matching_slots": matching_slots,
                 "next_available_slot": earliest_slot["label"],
                 "earliest_slot_hour": int(earliest_slot["hour"]),
-                "adjusted_rating": round(adj_rating, 2),
+                "adjusted_rating": round(adj_rating, 2) if adj_rating is not None else None,
                 "score": round(total_score, 4),
                 "score_breakdown": {
                     "cost": round(cost_score, 2),
                     "availability": round(avail_score, 2),
                     "proximity": round(prox_score, 2),
-                    "quality": round(quality_score, 2),
+                    "quality": round(quality_score, 2) if quality_score is not None else None,
                     "personal_fit": round(fit_score, 2),
+                    "weights_used": {k: round(v, 3) for k, v in active_weights.items()},
                 },
                 "recommendation_reason": "Recommended because " + ", ".join(reason_parts) + ".",
             }
