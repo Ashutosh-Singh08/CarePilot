@@ -121,13 +121,29 @@ export function runSafetyGate(text: string): SafetyScreeningResult {
     }
   }
 
-  // Sweating alone without chest/breathing/fainting is not an automatic red flag;
-  // chest pain + sweating or chest pain alone IS.
-  const nonStandalone = new Set(["sweating_with_cardiac_risk"]);
-  let significant = matched.filter((m) => !nonStandalone.has(m));
-  if (matched.includes("chest_pain_or_pressure") && matched.includes("sweating_with_cardiac_risk")) {
-    significant = matched;
-  }
+  const SEVERE_CHEST_KEYWORDS = [
+    "crushing chest",
+    "squeezing chest",
+    "tight, heavy, or squeezing",
+    "spreading to arm",
+    "radiating to arm",
+    "radiating to jaw",
+    "yes, chest pain or breathing trouble",
+    "yes, spreading to arm/jaw",
+    "getting worse even at rest",
+  ];
+  const hasSevereChestContext = SEVERE_CHEST_KEYWORDS.some((kw) => normalized.includes(kw));
+
+  // Standalone chest pain (e.g., after exercise) or standalone sweating should trigger
+  // clarifying questions first unless paired with another red flag or severe cardiac features.
+  const nonStandalone = new Set(["sweating_with_cardiac_risk", "chest_pain_or_pressure"]);
+  const hasMultipleSignals = matched.length >= 2;
+  const significant = matched.filter(
+    (m) =>
+      !nonStandalone.has(m) ||
+      hasMultipleSignals ||
+      (m === "chest_pain_or_pressure" && hasSevereChestContext)
+  );
 
   const isEmergency = significant.length > 0;
 

@@ -54,16 +54,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <UrgentHelpHeader onMenuToggle={() => setMobileMenuOpen(true)} />
 
       {/* Non-clinical persistent disclaimer bar */}
-      <div className="no-print border-b border-border bg-teal-light/60 px-4 py-1.5 text-center text-xs text-primary-dark">
-        {t.brand.nonClinicalNotice}
+      <div className="no-print mx-auto mt-2 w-full max-w-7xl px-3 sm:px-6">
+        <div className="rounded-xl border border-border/80 bg-teal-light/55 px-4 py-1.5 text-center text-xs text-primary-dark">
+          {t.brand.nonClinicalNotice}
+        </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6 pb-24 sm:px-6 md:pb-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-3 py-5 pb-24 sm:px-6 md:pb-8">
         {/* Desktop Sidebar */}
         <aside className="no-print hidden w-60 shrink-0 md:block">
           <nav
             aria-label="Main navigation"
-            className="sticky top-20 flex flex-col gap-1 rounded-xl border border-border bg-surface p-3 shadow-subtle"
+            className="sticky top-24 flex flex-col gap-1 rounded-2xl border border-border bg-surface p-3 shadow-card"
           >
             {navItems.map((item) => {
               const Icon = item.icon;

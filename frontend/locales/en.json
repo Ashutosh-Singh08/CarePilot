@@ -3,7 +3,7 @@
     "name": "CarePilot",
     "tagline": "From 'I feel something' to care I can afford.",
     "demoBadge": "Demo / Sample data",
-    "nonClinicalNotice": "Not an AI doctor. No diagnosis, prescriptions, or medication dosing. All clinics, slots, and fees are synthetic sample data."
+    "nonClinicalNotice": "Not an AI doctor. No diagnosis, prescriptions, or medication dosing. Nearby hospitals are fetched live from OpenStreetMap; confirm OPD fees directly with the clinic."
   },
   "common": {
     "urgentHelp": "Urgent help · 112",
