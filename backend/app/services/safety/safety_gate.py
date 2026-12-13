@@ -83,6 +83,18 @@ RED_FLAG_RULES: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 
+SEVERE_CHEST_KEYWORDS: tuple[str, ...] = (
+    "crushing chest",
+    "squeezing chest",
+    "tight, heavy, or squeezing",
+    "spreading to arm",
+    "radiating to arm",
+    "radiating to jaw",
+    "yes, chest pain or breathing trouble",
+    "getting worse even at rest",
+)
+
+
 def run_safety_gate(text: str) -> SafetyScreeningResult:
     """Deterministic emergency screening before any AI or ordinary flow."""
     normalized = (text or "").lower().strip()
@@ -92,13 +104,16 @@ def run_safety_gate(text: str) -> SafetyScreeningResult:
         if any(kw in normalized for kw in keywords):
             matched.append(rule_name)
 
-    # Note: "Yes, chest pain or breathing trouble" quick-reply also triggers immediately.
-    # Sweating alone without chest/breathing/fainting is not an automatic red flag,
-    # unless paired with chest pain or breathing difficulty; however chest pain alone IS.
-    non_standalone = {"sweating_with_cardiac_risk"}
-    significant = [m for m in matched if m not in non_standalone]
-    if "chest_pain_or_pressure" in matched and "sweating_with_cardiac_risk" in matched:
-        significant = matched
+    has_severe_chest = any(kw in normalized for kw in SEVERE_CHEST_KEYWORDS)
+    non_standalone = {"sweating_with_cardiac_risk", "chest_pain_or_pressure"}
+    has_multiple_signals = len(matched) >= 2
+    significant = [
+        m
+        for m in matched
+        if m not in non_standalone
+        or has_multiple_signals
+        or (m == "chest_pain_or_pressure" and has_severe_chest)
+    ]
 
     is_emergency = len(significant) > 0
 

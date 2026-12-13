@@ -40,6 +40,11 @@ from app.integrations.llm_adapter import llm_adapter
 from app.services.appointments.manager import cancel_pending_reminders, generate_ics_event
 from app.services.assessment.policy import build_assessment_and_plan
 from app.services.followup.engine import evaluate_follow_up
+from app.services.places.live_places import (
+    fetch_nearby_hospitals,
+    geocode_location,
+    reverse_geocode,
+)
 from app.services.pricing.cost_estimator import estimate_clinic_cost
 from app.services.questioning.question_engine import detect_scenario_key, get_next_question
 from app.services.ranking.clinic_ranker import filter_and_rank_clinics
@@ -819,3 +824,81 @@ async def reset_demo(db: AsyncSession = Depends(get_db)):
     await db.commit()
     await seed_initial_data(db)
     return {"reset": True}
+
+
+@router.get("/places/geocode")
+async def places_geocode(query: str = Query(..., min_length=2)):
+    try:
+        result = await geocode_location(query)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Geocoding service error: {exc}")
+    if not result:
+        raise HTTPException(status_code=404, detail=f"Location not found: {query}")
+    return result
+
+
+@router.get("/places/nearby")
+async def places_nearby(
+    lat: float | None = Query(default=None),
+    lon: float | None = Query(default=None),
+    query: str | None = Query(default=None),
+    radius_km: float = Query(default=5.0, ge=1.0, le=15.0),
+    facility_type: str | None = Query(default=None),
+    govt_only: bool = Query(default=False),
+    emergency_only: bool = Query(default=False),
+    sort_by: str = Query(default="nearest"),
+    limit: int = Query(default=30, ge=1, le=60),
+):
+    if lat is None or lon is None:
+        if not query:
+            raise HTTPException(
+                status_code=400,
+                detail="Provide either lat/lon coordinates or a location search query.",
+            )
+        try:
+            geo = await geocode_location(query)
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"Geocoding failed: {exc}")
+        if not geo:
+            raise HTTPException(status_code=404, detail=f"Could not locate '{query}'.")
+        lat = geo["lat"]
+        lon = geo["lon"]
+        location_label = geo["display_name"]
+    else:
+        location_label = await reverse_geocode(lat, lon)
+
+    try:
+        hospitals = await fetch_nearby_hospitals(lat, lon, radius_km=radius_km, limit=60)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+    if facility_type and facility_type != "all":
+        hospitals = [h for h in hospitals if h["facility_type"] == facility_type]
+    if govt_only:
+        hospitals = [h for h in hospitals if h["is_government"]]
+    if emergency_only:
+        hospitals = [h for h in hospitals if h["has_emergency"]]
+
+    if sort_by == "emergency":
+        hospitals.sort(key=lambda h: (not h["has_emergency"], h["distance_km"]))
+    elif sort_by == "govt_first":
+        hospitals.sort(key=lambda h: (not h["is_government"], h["distance_km"]))
+    elif sort_by == "name":
+        hospitals.sort(key=lambda h: h["name"].lower())
+    else:
+        hospitals.sort(key=lambda h: h["distance_km"])
+
+    return {
+        "source": "openstreetmap_nominatim",
+        "location_label": location_label,
+        "lat": lat,
+        "lon": lon,
+        "radius_km": radius_km,
+        "total": len(hospitals),
+        "pricing_note": (
+            "Live OPD consultation fees are not publicly exposed by OpenStreetMap or Google Places. "
+            "CarePilot never fabricates prices: government/public facilities are marked subsidized, "
+            "and private facilities show 'Fee not published' with direct phone/map links."
+        ),
+        "hospitals": hospitals[:limit],
+    }
