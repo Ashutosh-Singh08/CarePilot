@@ -218,6 +218,138 @@ export function buildAssessmentAndPlan(
     return { assessment, actionPlan };
   }
 
+  if (scenarioKey === "headache") {
+    const citations = retrieveCitations(["headache", "gp", "red_flags"], 3);
+    const isHi = language === "hi";
+    const durLower = (_facts.duration || "").toLowerCase();
+    const isLonger = durLower.includes("week") || durLower.includes("daily") || durLower.includes("more than");
+    const assessment: AssessmentResult = {
+      urgency_tier: isLonger ? "AMBER" : "GREEN",
+      recommended_timeframe: isLonger
+        ? isHi
+          ? "72 घंटे के भीतर"
+          : "Within 72 hours"
+        : isHi
+          ? "आराम व निगरानी · बढ़ने पर डॉक्टर से मिलें"
+          : "Self-care & monitor · GP if persisting >48h",
+      recommended_specialty: isHi ? "जनरल फिजिशियन (General Physician)" : "General Physician",
+      summary: isHi
+        ? isLonger
+          ? "सिरदर्द लगातार या एक सप्ताह से अधिक समय से होने पर 72 घंटे के भीतर जनरल फिजिशियन से जांच कराना उचित है। यह कोई मेडिकल डायग्नोसिस नहीं है।"
+          : "गंभीर लक्षण (अचानक बहुत तेज दर्द, गर्दन में अकड़न, धुंधला दिखना) न होने पर यह तनाव, नींद की कमी या पानी की कमी से सामान्य सिरदर्द हो सकता है। आराम और पानी का सेवन करें; 48 घंटे में ठीक न हो तो डॉक्टर से मिलें।"
+        : isLonger
+          ? "Because your headache has been persistent or recurring, scheduling a routine General Physician consultation within 72 hours is recommended. This is not a diagnosis."
+          : "With no severe warning signs reported, this may be a common tension, dehydration, or screen-fatigue headache. Rest and hydrate; consult a General Physician if it lasts beyond 48 hours or keeps returning.",
+      reasoning: isHi
+        ? "गंभीर आपातकालीन लक्षण (अचानक अत्यधिक दर्द, गर्दन अकड़न, तेज बुखार, भ्रम) नहीं बताए गए हैं। अवधि और ट्रिगर पैटर्न के आधार पर यह सलाह दी गई है।"
+        : "No acute neurological red flags (thunderclap onset, stiff neck, high fever, vision loss, or confusion) were reported. Guidance is based on duration and common trigger patterns.",
+      possible_explanations: isHi
+        ? [
+            "तनाव, नींद की कमी या लंबे स्क्रीन टाइम से सिरदर्द (Tension headache)",
+            "पानी की कमी या समय पर भोजन न करने से सिरदर्द",
+            "माइग्रेन या आंखों पर जोर (लगातार होने पर डॉक्टर से जांच)",
+          ]
+        : [
+            "Tension-type headache (often linked to stress, poor sleep, or screen fatigue)",
+            "Dehydration or skipped meals",
+            "Migraine or eye strain (worth checking with a doctor if recurring)",
+          ],
+      escalation_guidance: isHi
+        ? "यदि अचानक अब तक का सबसे तेज सिरदर्द हो, गर्दन अकड़े, तेज बुखार आए, धुंधला दिखे या बोलने/चलने में दिक्कत हो, तो तुरंत 112 पर कॉल करें।"
+        : "Call 112 immediately for a sudden worst-ever headache, stiff neck with fever, vision changes, confusion, weakness, or trouble speaking.",
+      citations,
+    };
+
+    const actionPlan: ActionPlan = {
+      id: "plan-headache-1",
+      reassess_date: "2026-12-15",
+      tasks: [
+        {
+          id: "t-ha-1",
+          category: isHi ? "आगे क्या करें" : "What to do next",
+          title: isHi
+            ? "पर्याप्त पानी पिएं, स्क्रीन से ब्रेक लें और शांत कमरे में आराम करें"
+            : "Hydrate well, take a break from screens, and rest in a quiet room",
+          completed: false,
+        },
+        {
+          id: "t-ha-2",
+          category: isHi ? "डॉक्टर से कब मिलें" : "When to see a doctor",
+          title: isHi
+            ? "यदि दर्द 48 घंटे में कम न हो या बार-बार हो, तो जनरल फिजिशियन से परामर्श लें"
+            : "Consult a General Physician if pain persists beyond 48 hours or keeps returning",
+          completed: false,
+        },
+      ],
+    };
+
+    return { assessment, actionPlan };
+  }
+
+  if (scenarioKey === "general_symptom") {
+    const citations = retrieveCitations(["gp", "fatigue", "red_flags"], 3);
+    const isHi = language === "hi";
+    const symptomSummary = _facts.symptoms.length > 0 ? _facts.symptoms.join(", ") : isHi ? "आपके लक्षण" : "your reported symptoms";
+    const durLower = (_facts.duration || "").toLowerCase();
+    const needsPromptReview = durLower.includes("5+") || durLower.includes("worse") || (_facts.associated_symptoms || []).some((s) => s.toLowerCase().includes("severe"));
+
+    const assessment: AssessmentResult = {
+      urgency_tier: needsPromptReview ? "AMBER" : "GREEN",
+      recommended_timeframe: needsPromptReview
+        ? isHi
+          ? "24–72 घंटे के भीतर"
+          : "Within 24–72 hours"
+        : isHi
+          ? "आराम व निगरानी · 48 घंटे में न सुधरे तो डॉक्टर से मिलें"
+          : "Monitor & rest · See a GP if not improving in 48h",
+      recommended_specialty: isHi ? "जनरल फिजिशियन (General Physician)" : "General Physician",
+      summary: isHi
+        ? `आपके द्वारा बताए गए लक्षण (${symptomSummary}) के आधार पर, गंभीर खतरे के संकेत नहीं मिले हैं। आराम करें और यदि लक्षण बने रहें या बढ़ें तो जनरल फिजिशियन से परामर्श लें। यह कोई मेडिकल डायग्नोसिस नहीं है।`
+        : `Based on your answers for ${symptomSummary}, no immediate emergency red flags were flagged. Monitor your symptoms with rest/hydration and consult a General Physician if they persist or worsen. This is not a diagnosis.`,
+      reasoning: isHi
+        ? "गंभीर आपातकालीन लक्षण नहीं बताए गए हैं। अपनी स्थिति के अनुसार नजदीकी क्लिनिक या सरकारी PHC में जांच कराई जा सकती है।"
+        : "Your intake answers did not indicate acute emergency warning signs. A General Physician can evaluate these symptoms safely in person or via teleconsultation.",
+      possible_explanations: isHi
+        ? [
+            "सामान्य वायरल, थकान या अस्थायी शारीरिक असुविधा",
+            "यदि लक्षण कई दिनों तक बने रहें, तो डॉक्टर की जांच से सही कारण पता चलेगा",
+          ]
+        : [
+            "Common viral/self-limiting issue, fatigue, or mild strain",
+            "Persistent or worsening symptoms are best evaluated by a General Physician",
+          ],
+      escalation_guidance: isHi
+        ? "यदि तेज बुखार, सांस लेने में तकलीफ, सीने में दर्द, बेहोशी या बहुत तेज दर्द हो, तो तुरंत 112 पर कॉल करें।"
+        : "Call 112 immediately if you develop high persistent fever, breathing difficulty, chest pain, fainting, or sudden severe pain.",
+      citations,
+    };
+
+    const actionPlan: ActionPlan = {
+      id: "plan-general-1",
+      reassess_date: "2026-12-15",
+      tasks: [
+        {
+          id: "t-gen-1",
+          category: isHi ? "आगे क्या करें" : "What to do next",
+          title: isHi
+            ? "लक्षणों का समय और बदलाव नोट करें; पर्याप्त आराम व पानी लें"
+            : "Rest, stay hydrated, and track any change in symptoms",
+          completed: false,
+        },
+        {
+          id: "t-gen-2",
+          category: isHi ? "डॉक्टर से कब मिलें" : "When to see a doctor",
+          title: isHi
+            ? "यदि लक्षण 48 घंटे में बेहतर न हों तो नजदीकी जनरल फिजिशियन से मिलें"
+            : "Visit a nearby General Physician if symptoms do not improve within 48 hours",
+          completed: false,
+        },
+      ],
+    };
+
+    return { assessment, actionPlan };
+  }
+
   // Scenario D: UNCERTAIN fallback
   const isHi = language === "hi";
   const assessment: AssessmentResult = {
